@@ -63,6 +63,20 @@ Danh mục demo dùng 25 địa chỉ có số nhà làm mốc bản đồ và 1
 
 Trên schema trống, chạy các script `01_create_tables.sql`, `02_create_indexes.sql` và `05_photo_content.sql` trong thư mục `Database/SQL` của workspace. Script `03_sample_data.sql` dành riêng cho minh họa. Backend đọc `DB_URL`, `DB_USER` và `DB_PASSWORD` từ môi trường hoặc `backend/.env`. Tài khoản ứng dụng cần SELECT, INSERT, UPDATE, DELETE trên schema. File cấu hình cục bộ và dữ liệu MySQL được Git bỏ qua.
 
+## Demo CI/CD và phân quyền duyệt tin
+
+Ở thư mục gốc của repo, chạy `mvn -f backend/pom.xml verify` (JDK 17+) để xem kết quả unit test. Trong Git Bash hoặc Bash, chạy các lệnh sau để dựng môi trường demo riêng và kiểm tra API qua nginx với MySQL thật.
+
+```bash
+export COMPOSE_PROJECT_NAME=trohn-ci TROHN_WEB_PORT=15175
+docker compose up -d --build
+bash scripts/demo-approval.sh
+```
+
+Mỗi lần chạy, script tạo một tin chờ duyệt mới cho chủ trọ demo. Khách chưa đăng nhập nhận HTTP 401 và chính chủ tin nhận 403. Quản trị viên nhận 200, tin chuyển sang hiển thị và tăng phiên bản. Gửi lại yêu cầu cũ nhận 409. Script đối chiếu trạng thái tin và bản ghi `DUYET_TIN` trong MySQL. Mở [bản demo](http://127.0.0.1:15175) để xem tin. Chạy `docker compose stop` trong cùng terminal khi kết thúc.
+
+GitHub Actions chạy unit test, build hai Docker image và triển khai Compose tạm thời trên runner cho mỗi pull request hoặc lần push vào `main`. Trong tab **Actions → TROHN CI/CD**, mở bước **Verify web and listing approval API** để xem các mã HTTP. Artifact `junit-results` chứa kết quả test. Khi push vào `main` và kiểm tra thành công, pipeline còn xuất hai image đã kiểm thử trong artifact mang mã commit. Runner thu hồi bản demo sau mỗi lần chạy.
+
 ## Tài khoản và tin đầu tiên
 
 Khi Docker khởi tạo volume mới, có sẵn một tài khoản quản trị và năm tài khoản chủ trọ. Mỗi chủ quản lý năm phòng. Các mật khẩu dưới đây dành cho bản demo chạy trên localhost.

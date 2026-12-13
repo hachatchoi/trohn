@@ -43,7 +43,7 @@ services:
   web:
     build: ./frontend
     ports:
-      - "127.0.0.1:5175:80"
+      - "127.0.0.1:${TROHN_WEB_PORT:-5175}:80"
     depends_on:
       - api
 volumes:

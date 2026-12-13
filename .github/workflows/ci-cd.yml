@@ -1,0 +1,52 @@
+name: TROHN CI/CD
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - run: mvn -B -f backend/pom.xml verify
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: junit-results
+          path: backend/target/surefire-reports/
+
+  demo:
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      COMPOSE_PROJECT_NAME: trohn-ci
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start demo
+        run: docker compose up --build -d
+      - name: Verify web and listing approval API
+        run: bash scripts/demo-approval.sh
+      - name: Diagnose failed deployment
+        if: failure()
+        run: docker compose logs --tail 100 api web locations
+      - name: Save tested images for delivery
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: docker save trohn-ci-api trohn-ci-web | gzip > trohn-images.tar.gz
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: trohn-images-${{ github.sha }}
+          path: trohn-images.tar.gz
+          compression-level: 0
+      - if: always()
+        run: docker compose down -v
