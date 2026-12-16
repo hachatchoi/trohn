@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "pngjs": "7.0.0",
+    "prettier": "3.10.3"
+  }
+}

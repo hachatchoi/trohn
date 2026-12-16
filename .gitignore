@@ -13,6 +13,11 @@ target/
 .DS_Store
 Thumbs.db
 *.log
+# Local EC2 delivery package and SSH private keys
+/trohn-images.tar.gz
+*.pem
+*.ppk
+/docs/tai-khoan-aws.txt
 # Dữ liệu local
 uploads/
 mysql-data/

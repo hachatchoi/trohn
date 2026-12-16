@@ -1,0 +1,554 @@
+[
+  {
+    "id": "TC001",
+    "uc": "UC01",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Tạo tài khoản khách thuê",
+    "expected": "HTTP 200. Đăng nhập được với vai trò KHACH_THUE. Chỉ có một tài khoản mang email này."
+  },
+  {
+    "id": "TC002",
+    "uc": "UC01",
+    "priority": "P1",
+    "channel": "UI",
+    "title": "Đăng ký chủ trọ",
+    "expected": "Tài khoản mới có vai trò CHU_TRO và mở được trang đăng tin."
+  },
+  {
+    "id": "TC003",
+    "uc": "UC01",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Đăng ký lại email",
+    "expected": "HTTP 409. Vẫn chỉ một tài khoản mang email K1, thông tin cũ giữ nguyên."
+  },
+  {
+    "id": "TC004",
+    "uc": "UC01",
+    "priority": "P2",
+    "channel": "API",
+    "title": "Mật khẩu dưới ngưỡng",
+    "expected": "HTTP 400. Không tạo tài khoản."
+  },
+  {
+    "id": "TC005",
+    "uc": "UC02",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Đăng nhập đúng vai trò",
+    "expected": "HTTP 200. role là KHACH_THUE. account của S đúng tài khoản K1."
+  },
+  {
+    "id": "TC006",
+    "uc": "UC02",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Nhập sai mật khẩu",
+    "expected": "HTTP 401. S trả account bằng null."
+  },
+  {
+    "id": "TC007",
+    "uc": "UC02",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Đăng nhập khi bị khóa",
+    "expected": "HTTP 401. Không tạo phiên đăng nhập, account bằng null."
+  },
+  {
+    "id": "TC008",
+    "uc": "UC03",
+    "priority": "P1",
+    "channel": "UI",
+    "title": "Kết thúc phiên hiện tại",
+    "expected": "Sau đăng xuất giao diện về khách vãng lai. Khi đăng nhập lại, V vẫn được lưu."
+  },
+  {
+    "id": "TC009",
+    "uc": "UC03",
+    "priority": "P2",
+    "channel": "API",
+    "title": "Đăng xuất lần thứ hai",
+    "expected": "HTTP 200. account vẫn bằng null, không có lỗi máy chủ."
+  },
+  {
+    "id": "TC010",
+    "uc": "UC04",
+    "priority": "P1",
+    "channel": "UI",
+    "title": "Lọc theo quận và giá trần",
+    "expected": "Có V ở đúng ngưỡng giá. Không có W hay tin khác quận. Mọi giá đều ≤ 3 triệu."
+  },
+  {
+    "id": "TC011",
+    "uc": "UC04",
+    "priority": "P2",
+    "channel": "UI",
+    "title": "Không có phòng phù hợp",
+    "expected": "Lần đầu danh sách trống. Sau khi xóa lọc, V xuất hiện lại trong kết quả."
+  },
+  {
+    "id": "TC012",
+    "uc": "UC04",
+    "priority": "P2",
+    "channel": "UI",
+    "title": "Tìm địa chỉ không dấu",
+    "expected": "Tìm được V dù từ khóa không dấu và khác cách viết hoa."
+  },
+  {
+    "id": "TC013",
+    "uc": "UC05",
+    "priority": "P1",
+    "channel": "UI",
+    "title": "Xem chi tiết phòng công khai",
+    "expected": "Đúng phòng V, giá, diện tích, địa chỉ và ảnh. Tải lại vẫn xem được."
+  },
+  {
+    "id": "TC014",
+    "uc": "UC05",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Ảnh của tin chưa duyệt",
+    "expected": "HTTP 404. Không trả dữ liệu ảnh của tin chờ duyệt."
+  },
+  {
+    "id": "TC015",
+    "uc": "UC06",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Lưu phòng lần đầu",
+    "expected": "HTTP 200. ID của V xuất hiện đúng một lần trong favorites của K1."
+  },
+  {
+    "id": "TC016",
+    "uc": "UC06",
+    "priority": "P2",
+    "channel": "API",
+    "title": "Lưu cùng phòng lần nữa",
+    "expected": "HTTP 200. V vẫn chỉ có một lần trong favorites."
+  },
+  {
+    "id": "TC017",
+    "uc": "UC06",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Lưu phòng vừa bị ẩn",
+    "expected": "HTTP 404. Không phát sinh mục yêu thích cho V."
+  },
+  {
+    "id": "TC018",
+    "uc": "UC07",
+    "priority": "P1",
+    "channel": "UI",
+    "title": "Bỏ lưu đúng phòng",
+    "expected": "K1 mất V và vẫn có W. K2 vẫn có V. Tin V còn công khai."
+  },
+  {
+    "id": "TC019",
+    "uc": "UC07",
+    "priority": "P2",
+    "channel": "API",
+    "title": "Bỏ lưu khi mục đã xóa",
+    "expected": "HTTP 200. V không có trong danh sách, W giữ nguyên."
+  },
+  {
+    "id": "TC020",
+    "uc": "UC08",
+    "priority": "P1",
+    "channel": "UI",
+    "title": "Xem danh sách cá nhân",
+    "expected": "K1 chỉ thấy V, K2 chỉ thấy W. Mỗi thẻ dẫn đến đúng phòng."
+  },
+  {
+    "id": "TC021",
+    "uc": "UC08",
+    "priority": "P2",
+    "channel": "UI",
+    "title": "Phòng đã lưu ngừng công khai",
+    "expected": "V không còn là thẻ phòng khả dụng. W vẫn mở được."
+  },
+  {
+    "id": "TC022",
+    "uc": "UC09",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Đặt lịch hợp lệ",
+    "expected": "HTTP 200 kèm ID mới. Cả hai thấy cùng lịch chờ xác nhận, đúng giờ Việt Nam."
+  },
+  {
+    "id": "TC023",
+    "uc": "UC09",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Đặt trùng lịch đang chờ",
+    "expected": "HTTP 409. Chỉ một lịch đang hoạt động cho K1, V và T."
+  },
+  {
+    "id": "TC024",
+    "uc": "UC09",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Đặt ngày đã qua",
+    "expected": "HTTP 400. Không có lịch mới ở thời điểm đã qua."
+  },
+  {
+    "id": "TC025",
+    "uc": "UC09",
+    "priority": "P2",
+    "channel": "API",
+    "title": "Số liên hệ thiếu một chữ số",
+    "expected": "HTTP 400. Không tạo lịch mới."
+  },
+  {
+    "id": "TC026",
+    "uc": "UC09",
+    "priority": "P2",
+    "channel": "API",
+    "title": "Ghi chú vừa đủ 1.000 ký tự",
+    "expected": "HTTP 200. Lịch chờ xác nhận được tạo, lưu đủ 1.000 ký tự."
+  },
+  {
+    "id": "TC027",
+    "uc": "UC09",
+    "priority": "P2",
+    "channel": "API",
+    "title": "Ghi chú vượt một ký tự",
+    "expected": "HTTP 400. Không tạo lịch."
+  },
+  {
+    "id": "TC028",
+    "uc": "UC10",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Khách hủy lịch đã xác nhận",
+    "expected": "HTTP 200. H chuyển Đã hủy, lưu lý do và nguồn KHACH_THUE. Lịch sử còn H."
+  },
+  {
+    "id": "TC029",
+    "uc": "UC10",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Thiếu lý do hủy",
+    "expected": "HTTP 400. H vẫn chờ xác nhận, chưa có lý do hủy."
+  },
+  {
+    "id": "TC030",
+    "uc": "UC10",
+    "priority": "P2",
+    "channel": "API",
+    "title": "Hủy lần nữa",
+    "expected": "HTTP 409. H vẫn đã hủy với lý do ban đầu, version không tăng."
+  },
+  {
+    "id": "TC031",
+    "uc": "UC11",
+    "priority": "P1",
+    "channel": "UI",
+    "title": "Lịch riêng của khách thuê",
+    "expected": "K1 chỉ thấy H. K2 chỉ thấy lịch tại W. Ngày, giờ và trạng thái khớp dữ liệu."
+  },
+  {
+    "id": "TC032",
+    "uc": "UC11",
+    "priority": "P1",
+    "channel": "UI",
+    "title": "Lịch theo chủ phòng",
+    "expected": "A có H và không thấy lịch của B. B chỉ thấy lịch trên các phòng của mình."
+  },
+  {
+    "id": "TC033",
+    "uc": "UC12",
+    "priority": "P1",
+    "channel": "UI",
+    "title": "Đăng tin với một ảnh",
+    "expected": "Tạo một tin CHO_DUYET, version 0, giá 3.000.000 đ. Khách chưa thấy tin."
+  },
+  {
+    "id": "TC034",
+    "uc": "UC12",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Bỏ trống ảnh",
+    "expected": "HTTP 400. Không tạo tin hay ảnh mới."
+  },
+  {
+    "id": "TC035",
+    "uc": "UC12",
+    "priority": "P2",
+    "channel": "API",
+    "title": "Đăng tối đa 8 ảnh",
+    "expected": "HTTP 200 kèm ID. Tin chờ duyệt có đủ 8 ảnh đúng thứ tự."
+  },
+  {
+    "id": "TC036",
+    "uc": "UC12",
+    "priority": "P2",
+    "channel": "API",
+    "title": "Đăng 9 ảnh",
+    "expected": "HTTP 400. Không tạo tin, không lưu một phần ảnh."
+  },
+  {
+    "id": "TC037",
+    "uc": "UC12",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Giá bằng 0",
+    "expected": "HTTP 400. Không có tin giá bằng 0 được tạo."
+  },
+  {
+    "id": "TC038",
+    "uc": "UC12",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Khách thuê đăng tin",
+    "expected": "HTTP 403. Không tạo tin."
+  },
+  {
+    "id": "TC039",
+    "uc": "UC13",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Sửa tin đang hiển thị",
+    "expected": "HTTP 200. Giữ ID của V, đổi tiêu đề, chuyển CHO_DUYET, version tăng 1. V ngừng công khai."
+  },
+  {
+    "id": "TC040",
+    "uc": "UC13",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Hai lần lưu cùng phiên bản",
+    "expected": "HTTP 409. Tiêu đề vẫn là “Phòng 1”, version vẫn là v + 1."
+  },
+  {
+    "id": "TC041",
+    "uc": "UC13",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Sửa tin của chủ khác",
+    "expected": "HTTP 409. Nội dung, chủ sở hữu, ảnh, trạng thái và version của V giữ nguyên."
+  },
+  {
+    "id": "TC042",
+    "uc": "UC13",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Sửa tin bị Admin ẩn",
+    "expected": "HTTP 409. Vẫn ADMIN_AN, không chuyển chờ duyệt, giữ lý do ẩn."
+  },
+  {
+    "id": "TC043",
+    "uc": "UC14",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Ẩn phòng đang có lịch",
+    "expected": "HTTP 200. V sang CHU_TRO_AN, version tăng 1. Hai lịch đều DA_HUY, nguồn HE_THONG."
+  },
+  {
+    "id": "TC044",
+    "uc": "UC14",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Ẩn bằng phiên bản cũ",
+    "expected": "HTTP 409. V vẫn hiển thị. H vẫn chờ và version của V không đổi."
+  },
+  {
+    "id": "TC045",
+    "uc": "UC14",
+    "priority": "P2",
+    "channel": "API",
+    "title": "Chủ trọ ẩn tin chờ duyệt",
+    "expected": "Theo UC14, P chuyển CHU_TRO_AN và ngừng chờ duyệt. Đối chiếu khác biệt G1."
+  },
+  {
+    "id": "TC046",
+    "uc": "UC14",
+    "priority": "P2",
+    "channel": "API",
+    "title": "Ẩn tin thiếu lý do",
+    "expected": "Theo UC14, yêu cầu bổ sung lý do, V còn hiển thị và H vẫn chờ. Đối chiếu G2."
+  },
+  {
+    "id": "TC047",
+    "uc": "UC15",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Xác nhận lịch hợp lệ",
+    "expected": "HTTP 200. H chuyển DA_XAC_NHAN, version tăng 1. Cả hai thấy giờ T."
+  },
+  {
+    "id": "TC048",
+    "uc": "UC15",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Trùng giờ ở hai phòng",
+    "expected": "HTTP 409. Lịch tại W vẫn xác nhận, H vẫn chờ."
+  },
+  {
+    "id": "TC049",
+    "uc": "UC15",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Xác nhận lịch của chủ khác",
+    "expected": "HTTP 409. H vẫn chờ, không đổi version."
+  },
+  {
+    "id": "TC050",
+    "uc": "UC16",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Từ chối khi đang chờ",
+    "expected": "HTTP 200. H chuyển BI_TU_CHOI, có lý do đã nhập và vẫn còn trong lịch sử."
+  },
+  {
+    "id": "TC051",
+    "uc": "UC16",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Từ chối không có lý do",
+    "expected": "HTTP 400. H vẫn chờ, chưa có lý do từ chối."
+  },
+  {
+    "id": "TC052",
+    "uc": "UC16",
+    "priority": "P2",
+    "channel": "API",
+    "title": "Từ chối sau khi xác nhận",
+    "expected": "HTTP 409. H vẫn DA_XAC_NHAN, không lưu lý do từ chối."
+  },
+  {
+    "id": "TC053",
+    "uc": "UC17",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Chưa đăng nhập duyệt tin",
+    "expected": "HTTP 401. P vẫn CHO_DUYET, version 0. Không có nhật ký duyệt mới."
+  },
+  {
+    "id": "TC054",
+    "uc": "UC17",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Chủ trọ duyệt tin của mình",
+    "expected": "HTTP 403. P vẫn CHO_DUYET, version 0. Không có nhật ký duyệt mới."
+  },
+  {
+    "id": "TC055",
+    "uc": "UC17",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Khách thuê duyệt tin",
+    "expected": "HTTP 403. P vẫn CHO_DUYET, version 0. Không có nhật ký duyệt mới."
+  },
+  {
+    "id": "TC056",
+    "uc": "UC17",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Admin duyệt tin hợp lệ",
+    "expected": "HTTP 200. P sang DANG_HIEN_THI, version 1. Một DUYET_TIN do Q thực hiện, phiên bản xử lý 0. Khách thấy P."
+  },
+  {
+    "id": "TC057",
+    "uc": "UC17",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Duyệt lại với phiên bản cũ",
+    "expected": "HTTP 409. P vẫn hiển thị, version 1. Chỉ có một DUYET_TIN."
+  },
+  {
+    "id": "TC058",
+    "uc": "UC18",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Từ chối tin chờ duyệt",
+    "expected": "HTTP 200. P sang BI_TU_CHOI, version tăng 1. Lưu “Ảnh mờ” và một TU_CHOI_TIN, P chưa công khai."
+  },
+  {
+    "id": "TC059",
+    "uc": "UC18",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Thiếu lý do từ chối tin",
+    "expected": "HTTP 400. P vẫn CHO_DUYET, version không đổi, không thêm TU_CHOI_TIN."
+  },
+  {
+    "id": "TC060",
+    "uc": "UC18",
+    "priority": "P2",
+    "channel": "API",
+    "title": "Từ chối tin đã duyệt",
+    "expected": "HTTP 409. V vẫn hiển thị, không có nhật ký từ chối mới."
+  },
+  {
+    "id": "TC061",
+    "uc": "UC19",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Ẩn tin vi phạm đang hiển thị",
+    "expected": "HTTP 200. V sang ADMIN_AN, lưu lý do và một AN_TIN. Hai lịch bị hủy, A vẫn hoạt động."
+  },
+  {
+    "id": "TC062",
+    "uc": "UC19",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Admin ẩn tin thiếu lý do",
+    "expected": "HTTP 400. V vẫn hiển thị. H vẫn chờ, không ghi AN_TIN."
+  },
+  {
+    "id": "TC063",
+    "uc": "UC19",
+    "priority": "P2",
+    "channel": "API",
+    "title": "Xử lý tin chủ đã tự ẩn",
+    "expected": "Theo UC19, V chuyển ADMIN_AN và A không thể tự đăng lại. Đối chiếu G3."
+  },
+  {
+    "id": "TC064",
+    "uc": "UC20",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Khóa chủ có tin và lịch",
+    "expected": "HTTP 200. A bị khóa, phiên cũ mất hiệu lực. V sang AN_DO_KHOA_TAI_KHOAN, P vẫn chờ, H bị hủy. Có một KHOA_TAI_KHOAN."
+  },
+  {
+    "id": "TC065",
+    "uc": "UC20",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Không cho khóa Admin",
+    "expected": "HTTP 409. Q vẫn hoạt động. Không có nhật ký khóa mới."
+  },
+  {
+    "id": "TC066",
+    "uc": "UC20",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Khóa tài khoản thiếu lý do",
+    "expected": "HTTP 400. K2 vẫn đăng nhập được. Không ghi KHOA_TAI_KHOAN."
+  },
+  {
+    "id": "TC067",
+    "uc": "UC21",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Mở khóa chủ trọ",
+    "expected": "HTTP 200. A đăng nhập mới được, phiên cũ vẫn hết hiệu lực. V vẫn ẩn, H vẫn hủy. Có một MO_KHOA_TAI_KHOAN."
+  },
+  {
+    "id": "TC068",
+    "uc": "UC21",
+    "priority": "P1",
+    "channel": "API",
+    "title": "Mở khóa bằng dữ liệu cũ",
+    "expected": "HTTP 409. A còn bị khóa. Không ghi thêm MO_KHOA_TAI_KHOAN."
+  },
+  {
+    "id": "TC069",
+    "uc": "UC21",
+    "priority": "P2",
+    "channel": "API",
+    "title": "Mở khóa thiếu lý do",
+    "expected": "Theo UC21, yêu cầu bổ sung lý do, K2 còn bị khóa. Đối chiếu G4."
+  }
+]

@@ -1,0 +1,26 @@
+# Overlay for compose.yaml. The release contains prebuilt linux/amd64 images.
+services:
+  db:
+    restart: unless-stopped
+    command: ["--performance-schema=OFF", "--innodb-buffer-pool-size=64M", "--max-connections=35"]
+    environment:
+      MYSQL_PASSWORD: ${TROHN_DEMO_DB_PASSWORD:?Missing EC2 database password}
+  locations:
+    environment:
+      MYSQL_PWD: ${TROHN_DEMO_DB_PASSWORD:?Missing EC2 database password}
+  api:
+    image: trohn-ci-api:latest
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      DB_PASSWORD: ${TROHN_DEMO_DB_PASSWORD:?Missing EC2 database password}
+      JAVA_TOOL_OPTIONS: "-Xms48m -Xmx192m -XX:+UseSerialGC -XX:ActiveProcessorCount=2"
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: "5"
+  web:
+    image: trohn-ci-web:latest
+    pull_policy: never
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_started
+        restart: true

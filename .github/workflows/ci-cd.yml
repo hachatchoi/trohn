@@ -30,23 +30,92 @@ jobs:
     runs-on: ubuntu-latest
     env:
       COMPOSE_PROJECT_NAME: trohn-ci
+      TROHN_WEB_PORT: '15179'
     steps:
       - uses: actions/checkout@v4
       - name: Build and start demo
         run: docker compose up --build -d
       - name: Verify web and listing approval API
         run: bash scripts/demo-approval.sh
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: qa/package-lock.json
+      - name: Install Playwright and Chromium
+        working-directory: qa
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium --only-shell
+      - name: Run TC001–TC069 (57 API, 12 UI)
+        working-directory: qa
+        run: npm test
+      - name: Check all 69 results and publish summary
+        if: always()
+        run: python3 qa/verify_results.py
+      - name: Save test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trohn-qa-${{ github.sha }}
+          path: |
+            qa/playwright-report/
+            qa/results.xml
+            qa/summary.md
+          retention-days: 14
+      - name: Validate EC2 release configuration
+        run: |
+          bash -n scripts/deploy-ec2.sh
+          bash -n scripts/start-ec2.sh
+          bash -n scripts/setup-ec2.sh
+          TROHN_DEMO_DB_PASSWORD=validation-only docker compose -f compose.yaml -f compose.ec2.yaml config --quiet
       - name: Diagnose failed deployment
         if: failure()
         run: docker compose logs --tail 100 api web locations
       - name: Save tested images for delivery
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: docker save trohn-ci-api trohn-ci-web | gzip > trohn-images.tar.gz
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           name: trohn-images-${{ github.sha }}
           path: trohn-images.tar.gz
           compression-level: 0
       - if: always()
         run: docker compose down -v
+
+  deploy:
+    name: Deploy TROHN to EC2
+    needs: demo
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+      vars.EC2_DEPLOY_ENABLED == 'true'
+    runs-on: ${{ vars.EC2_RUNNER || 'ubuntu-latest' }}
+    environment: ec2
+    timeout-minutes: 20
+    concurrency:
+      group: trohn-ec2
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: trohn-images-${{ github.sha }}
+      - name: Check that this release is still the head of main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head_sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [[ "$head_sha" != "$GITHUB_SHA" ]]; then
+            echo "::error::A newer commit is on main. Deploy the current main run."
+            exit 1
+          fi
+      - name: Transfer images, start EC2 services and verify web and API
+        env:
+          EC2_HOST: ${{ vars.EC2_HOST }}
+          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+          EC2_KNOWN_HOSTS: ${{ secrets.EC2_KNOWN_HOSTS }}
+        run: bash scripts/deploy-ec2.sh
